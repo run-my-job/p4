@@ -4,7 +4,7 @@ on: [push, pull_request]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
@@ -17,7 +17,7 @@ jobs:
           cargo install mdbook
           cd book/text
           mdbook build
-        
+
       - name: prep deployment branch
         if: github.ref == 'refs/heads/main'
         run: |
@@ -30,7 +30,7 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git commit -m 'deploy'
-          
+
       - name: push deployment branch
         uses: ad-m/github-push-action@d91a481090679876dfc4178fef17f286781251df # v0.8.0
         if: github.ref == 'refs/heads/main'
